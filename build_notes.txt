@@ -1,0 +1,8 @@
+cargo build --target thumbv7em-none-eabihf
+
+
+// In order to see the asm, the results will be under target/debug/deps/{example_hash}.s
+cargo rustc -- --target thumbv7em-none-eabihf --emit=asm
+
+
+// Note that for the above in the "dev" section of Cargo.toml debug has been set to false. This is due to a weird lack of support for split-debuginfo = "unpacked", try enabling it again when using another system

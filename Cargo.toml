@@ -3,4 +3,15 @@ name = "stm32f446re"
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
+[profile.dev]
+panic = "abort"
+debug = false
+
+[profile.release]
+panic = "abort"
+
+#rust_analyzer needs to ignore test/bench otherwise for IDE it will report errors for invalid targets
+[[bin]]
+name = "stm32f446re"
+test = false
+bench = false
